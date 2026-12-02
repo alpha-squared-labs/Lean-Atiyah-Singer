@@ -143,11 +143,29 @@ bundles.
 ## Build
 
 Install Lean through [elan](https://github.com/leanprover/elan). The toolchain and dependency
-lock pin Lean v4.35.0 and mathlib v4.35.0. From the repository root, run:
+lock pin Lean v4.35.0 and mathlib v4.35.0. From the repository root, fetch Mathlib's
+compiled cache.
 
 ```sh
 lake exe cache get
-lake build
+```
+
+You can also fetch published build outputs for the current commit. The `linux-x86_64`
+scope identifies the platform that produced the cached outputs. If the cache is
+unavailable, continue with the build below.
+[Cache service configuration](lake-cache.toml)
+
+```sh
+LAKE_CONFIG="$PWD/lake-cache.toml" lake cache get \
+  --service lean-public \
+  --scope lean-atiyah-singer/v4.35.0/linux-x86_64 \
+  --rev HEAD
+```
+
+Build the production library.
+
+```sh
+lake build AtiyahSinger
 ```
 
 The default `AtiyahSinger` library target covers every retained production module,
